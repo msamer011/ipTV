@@ -2032,6 +2032,63 @@ document.addEventListener("keydown",function(e){
  }
 },true);
 
+ 
+ /* ===== تقليب الصفحات بالأسهم في صفحات الأفلام والمسلسلات ===== */
+var DEBUG_NAV=false;
+var toastTimer=null;
+function toast(t){
+ var d=$("toastBox");
+ if(!d){
+  d=document.createElement("div");
+  d.id="toastBox";
+  d.style.cssText="position:fixed;bottom:4vh;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;border:1px solid #f2b01e;border-radius:3vh;padding:1.2vh 3vw;font-size:2.6vh;z-index:70;direction:rtl";
+  document.body.appendChild(d);
+ }
+ d.innerHTML=esc(t);
+ d.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){d.style.display="none"},1500);
+}
+document.addEventListener("keydown",function(e){
+ if(e.defaultPrevented)return;
+ var key=e.keyCode||e.which;
+ if(key<37||key>40)return;
+ if(PAGE!=="content")return;
+ if($("playerLayer").style.display==="flex"||modalBg.style.display==="flex"||$("loadOv").style.display==="flex")return;
+ var its=document.querySelectorAll(".item");
+ if(!its.length)return;
+ var act=document.activeElement,ai=-1,k;
+ for(k=0;k<its.length;k++){if(its[k]===act){ai=k;break}}
+ if(DEBUG_NAV)toast("key "+key+" | item "+ai+" | page "+CURRENT_PAGE);
+ if(ai<0)return;
+ var cols=0;
+ for(k=0;k<its.length;k++){if(Math.abs(its[k].offsetTop-its[0].offsetTop)<4)cols++}
+ if(cols<1)cols=1;
+ var lastStart=Math.floor((its.length-1)/cols)*cols;
+ var rtl=its.length>1&&its[0].offsetLeft>its[1].offsetLeft;
+ var backK=rtl?39:37;
+ if(key===40&&ai>=lastStart){
+  var before=CURRENT_PAGE;
+  nextPage();
+  if(CURRENT_PAGE!==before){
+   var n2=document.querySelectorAll(".item");
+   var t2=n2[Math.min(ai%cols,n2.length-1)];
+   if(t2)try{t2.focus()}catch(ex){}
+   window.scrollTo(0,0);
+   toast("صفحة "+CURRENT_PAGE);
+   e.preventDefault();
+  }
+ }else if(key===backK&&ai===0&&CURRENT_PAGE>1){
+  previousPage();
+  var n3=document.querySelectorAll(".item");
+  var t3=n3[n3.length-1];
+  if(t3)try{t3.focus()}catch(ex2){}
+  window.scrollTo(0,0);
+  toast("صفحة "+CURRENT_PAGE);
+  e.preventDefault();
+ }
+},true);
+ 
 loadSaved();
 loadPos();
 loadSprog();
