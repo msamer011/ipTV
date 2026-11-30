@@ -1953,36 +1953,8 @@ document.addEventListener("keydown",function(e){
  var modalOpen=modalBg.style.display==="flex";
 
  if($("loadOv").style.display==="flex"){
-   if(key===40&&PAGE==="content"&&active&&cls.indexOf("item")!==-1){
-  var its=document.querySelectorAll(".item"),ai=-1,k,cols=0;
-  for(k=0;k<its.length;k++){
-   if(its[k]===active)ai=k;
-   if(its[k].offsetTop===its[0].offsetTop)cols++;
-  }
-  if(ai>=0&&its[ai].offsetTop===its[its.length-1].offsetTop){
-   var before=CURRENT_PAGE;
-   nextPage();
-   if(CURRENT_PAGE!==before){
-    var nit=document.querySelectorAll(".item");
-    var tg=nit[Math.min(cols>0?ai%cols:0,nit.length-1)];
-    if(tg)try{tg.focus()}catch(ex){}
-    window.scrollTo(0,0);
-    e.preventDefault();
-    return;
-   }
-  }
- }
-   if(key===37&&PAGE==="content"&&CURRENT_PAGE>1&&active&&cls.indexOf("item")!==-1){
-  if(document.querySelector(".item")===active){
-   previousPage();
-   var lit=document.querySelectorAll(".item");
-   var lg=lit[lit.length-1];
-   if(lg)try{lg.focus()}catch(ex2){}
-   window.scrollTo(0,0);
-   e.preventDefault();
-   return;
-  }
- }
+
+
   if(isBack(e)){requestToken++;hideLoading()}
   e.preventDefault();
   return;
